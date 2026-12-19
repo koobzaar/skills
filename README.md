@@ -54,10 +54,19 @@ O Devin também pode usar sozinho, menos a `/prep-repo`.
 | `speed-up` | script ou query lenta |
 | `pipeline-logs` | ETL, carga ou coleta |
 
+## Agentes
+
+| Agente | Para que serve | Modelo |
+| --- | --- | --- |
+| `explorer` | leitura longa de código ou dados, sem alterar nada | `sonnet` |
+| `experimentador` | um experimento do `/chase-goal` | `swe` |
+| `reviewer` | revisão em outro modelo, só quando você pedir | `gpt-6-2-astra` |
+
+O `reviewer` rende mais com um modelo de fornecedor diferente do que escreveu o código. Para trocar o modelo de qualquer um, edite o campo `model:` em `%APPDATA%\devin\agents\`.
+
 ## Gasto
 
 - O `AGENTS.md` tem uma seção "Custo" que limita revisão e subagentes. Afrouxe quando a verba aumentar.
-- O `/chase-goal` usa o subagente `experimentador`, fixado em `model: swe`. Para trocar, edite `%APPDATA%\devin\agents\experimentador.md`.
 - `/session-stats` mostra o gasto por modelo.
 
 ## Opcional

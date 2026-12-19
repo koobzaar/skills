@@ -27,7 +27,7 @@ O script procura arquivo de dados, possível credencial e notebook com saída sa
 
 ## 2. Limpeza
 
-- `.gitignore` cobrindo dados, saídas, `.baseline/`, `.env`, `__pycache__/`, ambiente virtual e `.ipynb_checkpoints/`.
+- `.gitignore` cobrindo dados, saídas, `.baseline/`, `.explore/`, `.env`, `__pycache__/`, ambiente virtual e `.ipynb_checkpoints/`.
 - Remova arquivo temporário, cópia `_v2_final` e código comentado, depois de confirmar que nada usa.
 - Caminho fixo da sua máquina vira parâmetro.
 

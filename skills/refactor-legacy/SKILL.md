@@ -14,7 +14,7 @@ Código legado sem teste só tem uma especificação confiável: a saída que el
 
 Se a origem for notebook, leia [notebooks.md](notebooks.md) e extraia o código antes. Não leia o `.ipynb` direto: as saídas embutidas gastam tokens e podem expor dado sigiloso.
 
-Levante em poucas linhas: entradas, saídas, quem consome, etapas na ordem real e dependências externas. Se o legado passar de uns 10 arquivos, use um subagente de exploração (`subagent_explore`) com perguntas fechadas, como "quais arquivos gravam `receita.parquet` e em que linha?". Abaixo disso, leia direto.
+Levante em poucas linhas: entradas, saídas, quem consome, etapas na ordem real e dependências externas. Se o legado passar de uns 10 arquivos, use o subagente `explorer` com perguntas fechadas, como "quais arquivos gravam `receita.parquet` e em que linha?". Abaixo disso, leia direto.
 
 ## 2. Congele a saída atual
 

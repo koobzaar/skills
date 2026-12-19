@@ -40,7 +40,7 @@ Exemplo:
 ## Custo (orçamento curto: afrouxe esta seção quando a verba aumentar)
 - Busque com `grep` e leia só o trecho necessário. Não releia o que já está na conversa.
 - Saída longa vai para arquivo; mostre só o final ou o erro.
-- Use subagente só quando compensar: ler muitos arquivos com o de exploração, isolar um experimento ou quando uma skill pedir. Não use `subagent_general` sem eu pedir: ele herda o meu modelo, que é caro.
+- Use subagente só quando compensar: leitura longa de código ou dados com o `explorer`, isolar um experimento ou quando uma skill pedir. Não use `subagent_general` sem eu pedir: ele herda o meu modelo, que é caro. O `reviewer`, só quando eu pedir.
 - Se a mesma abordagem falhar duas vezes, mude de abordagem. Se não houver outra com bom motivo, pare e me mostre o que tentou.
 - Revisão, salvo `/review full`: uma passada, só no diff, até 5 achados que causem erro real. Sem estilo. Depois da correção, confira só o que mudou.
 - Se a tarefa mudou ou a conversa ficou longa, sugira uma sessão nova e escreva o resumo para eu colar nela.

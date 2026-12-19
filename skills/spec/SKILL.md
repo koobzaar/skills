@@ -10,7 +10,7 @@ Não escreva código aqui. Mudança pequena e clara dispensa spec. Pedido vago c
 
 ## 1. Entenda antes de escrever
 
-Leia só o código envolvido e o padrão que o projeto já segue. Confira colunas e tipos no dado ou no esquema, sem imprimir valores. Se uma dúvida muda o resultado, pergunte tudo em uma mensagem, com seu palpite.
+Leia só o código envolvido e o padrão que o projeto já segue. Confira colunas e tipos no dado ou no esquema, sem imprimir valores. Para leitura longa, dê ao subagente `explorer` uma pergunta fechada e confira os trechos que ele citar. Se uma dúvida muda o resultado, pergunte tudo em uma mensagem, com seu palpite.
 
 ## 2. Escreva `specs/<nome-curto>.md`
 

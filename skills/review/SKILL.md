@@ -6,7 +6,7 @@ argument-hint: "[branch, commit ou arquivo] [full]"
 
 # Review
 
-Só leitura: não corrija sem pedido. Funciona melhor em uma sessão que não escreveu o código.
+Só leitura: não corrija sem pedido. Funciona melhor em uma sessão que não escreveu o código. Chame o subagente `reviewer` só se o usuário pedir, com o diff a revisar e o spec, sem a sua opinião.
 
 ## Normal
 
