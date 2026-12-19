@@ -8,10 +8,10 @@ No Git Bash, dentro desta pasta:
 bash instalar.sh
 ```
 
-Se só der para copiar texto, salve o conteúdo de `devin-skills-dados.zip.b64` em um arquivo e rode:
+Se só der para copiar texto, salve o conteúdo de `devin-skills-dados.b64.txt` em um arquivo e rode:
 
 ```bash
-base64 -d -i devin-skills-dados.zip.b64 > devin-skills-dados.zip
+base64 -d -i devin-skills-dados.b64.txt > devin-skills-dados.zip
 unzip devin-skills-dados.zip
 cd devin-skills-dados && bash instalar.sh
 ```
