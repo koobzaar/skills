@@ -1,95 +1,71 @@
-# skills
+# Skills de dados para o Devin CLI
 
-Aqui ficam as skills que uso no trabalho com o Devin CLI. As que estão aqui hoje são para mudanças em pipelines de dados. Uso `/spec` para escrever o plano e `/implement` para tocar a mudança numa worktree. A revisão roda com um modelo de outro fornecedor e registra os commits que conferiu.
+## Instalar
 
-[Instalação](#instalação) · [Fluxo](#fluxo) · [Benchmarks](#benchmarks) · [Método e decisões](docs/decisoes.md)
-
-## Fluxo
-
-```mermaid
-flowchart LR
-    N["Pedido ou notas"] --> S["/spec"]
-    S -->|"Médio ou alto risco"| RS["/review spec"]
-    RS --> S
-    S -->|"Spec aprovado"| I["/implement"]
-    I --> RB["/review branch"]
-    RB -->|"Bloqueio"| I
-    RB -->|"Pronto e SHAs válidos"| C["/close-spec"]
-    C --> L["Squash local"]
-```
-
-| Comando | Entrega |
-| --- | --- |
-| [`/spec`](skills/spec/SKILL.md) | Spec em `specs/` com risco, critérios verificáveis e passos. |
-| [`/implement`](skills/implement/SKILL.md) | Mudança em worktree, commits com `Validado:`, resultados de aceite e referências julgadas. |
-| [`/review`](skills/review/SKILL.md) | Parecer sobre o spec ou veredito sobre o diff, com evidências e SHAs. |
-| [`/close-spec`](skills/close-spec/SKILL.md) | Squash local do commit revisado, spec arquivado e pendências registradas. O push fica a cargo do usuário. |
-
-Uso o `explorer` quando preciso levantar algo no código ou nos dados antes de decidir. O `reviewer` só lê. O perfil dele aponta para GPT-6.2 Astra, da OpenAI. [Explorer](agents/explorer.md) · [Reviewer](agents/reviewer.md)
-
-## Instalação
-
-No repositório do pipeline, copie as pastas para `.devin/`. Os exemplos usam um checkout chamado `skills` na pasta ao lado.
-
-**Bash**
+No Git Bash, dentro desta pasta:
 
 ```bash
-mkdir -p .devin/skills .devin/agents
-cp -r ../skills/skills/. .devin/skills/
-cp ../skills/agents/*.md .devin/agents/
+bash instalar.sh
 ```
 
-**PowerShell**
+Se só der para copiar texto, salve o conteúdo de `devin-skills-dados.zip.b64` em um arquivo e rode:
 
-```powershell
-New-Item -ItemType Directory -Force .devin/skills, .devin/agents | Out-Null
-Copy-Item ../skills/skills/* .devin/skills/ -Recurse
-Copy-Item ../skills/agents/*.md .devin/agents/
+```bash
+base64 -d -i devin-skills-dados.zip.b64 > devin-skills-dados.zip
+unzip devin-skills-dados.zip
+cd devin-skills-dados && bash instalar.sh
 ```
 
-Para instalar globalmente, use `~/.config/devin/` ou `%APPDATA%\devin\` no Windows. Confira o identificador do modelo com `devin models list --format json`. Se alterar o modelo, atualize o campo `model:` e o nome no corpo do perfil instalado. [Skills no Devin CLI](https://docs.devin.ai/cli/extensibility/skills/creating-skills) · [Perfil do revisor](agents/reviewer.md)
+Vale para todos os projetos. **Substitui** skills com o mesmo nome, como `spec`, `implement` e `review`. As antigas vão para `%APPDATA%\devin\backup-skills-dados`. Se você já tiver um `AGENTS.md` global, ele não é alterado: copie à mão o que quiser do arquivo desta pasta.
 
-## Benchmarks
+Precisa de Python com `pandas` e `pyarrow`.
 
-### Modelos que aparecem nos testes
+## Você chama
 
-| Modelo | Onde entrou |
+O Devin também pode usar sozinho, menos a `/prep-repo`.
+
+| Situação | Comando |
 | --- | --- |
-| GPT-6.2 Astra, da OpenAI | Revisor configurado para o Devin. Nos testes de revisão, rodou pelo Codex CLI com esforço `max`. |
-| Gemini 4 Neon, do Google | Testou a revisão e o fluxo pelo Antigravity. No teste de revisão, rodou com esforço `xhigh`. |
-| Claude Opus 5.5, da Anthropic | Rodou parte dos testes de revisão e de fluxo pelo Claude Code. No teste de revisão, rodou com esforço `max`. |
-| Nemotron 3.5 Lightning, da NVIDIA | Leu e pontuou os arquivos `SKILL.md` via NVIDIA Build. |
+| Pedido vago ou projeto novo | `/clarify` |
+| Sei o resultado, mas não o caminho | `/chase-goal` |
+| Escrever o spec, já com o plano | `/spec` |
+| Implementar o spec aprovado | `/implement` |
+| Revisar o código (`/review full` é a completa) | `/review` |
+| Código legado ou notebook que vira script | `/refactor-legacy` |
+| Mandaram um caso que quebrou | `/debug-case` |
+| Criar ou completar testes | `/data-tests` |
+| Antes de entregar um arquivo ou número | `/check-numbers` |
+| Trocar ou desligar algo antigo | `/migrate-retire` |
+| Fechar o projeto para o GitHub | `/prep-repo` |
 
-[Método e dados dos experimentos](docs/experimentos.md) · [Configuração dos revisores](bench/expA/run_expA.py)
+**Sei como fazer:** `/clarify` → `/spec` → `/implement` → `/review` → `/check-numbers`
 
-### Notas das skills
+**Não sei como fazer:** `/clarify` → `/chase-goal` → `/review` → `/check-numbers`
 
-Pedi ao NVIDIA SkillEvaluator 1.0.1 para pontuar as instruções das quatro skills. A rubrica tem nove critérios. Para passar, a skill precisa de 70/100 no total e 7/10 em cada critério. Mantive a versão que teve a maior nota entre as aprovadas. [Método](docs/experimentos.md#skillevaluator) · [Documentação da NVIDIA](https://docs.nvidia.com/skills/skillevaluator/tier1-validation)
+## O Devin usa sozinho
 
-![Evolução das quatro skills em sete rodadas, incluindo a confirmação](docs/charts/evolucao-rubrica.svg)
+| Skill | Quando entra |
+| --- | --- |
+| `small-steps` | mudança grande ou em vários arquivos |
+| `check-docs` | biblioteca, API ou versão nova |
+| `clean-commits` | commit, branch ou conflito |
+| `simplify-code` | código longo ou repetido |
+| `safe-data` | credencial, API, SQL, dado sigiloso |
+| `speed-up` | script ou query lenta |
+| `pipeline-logs` | ETL, carga ou coleta |
 
-A linha tracejada marca a meta de 90. Na coluna sombreada, o juiz reavaliou as versões escolhidas. A mesma versão de `review` tirou 86,8 na seleção e 76,8 na confirmação. [Notas por rodada](docs/data/rubrica-nvidia.csv) · [Resultados da confirmação](docs/experimentos.md#busca-por-90100)
+## Gasto
 
-### Revisão de mudanças
+- O `AGENTS.md` tem uma seção "Custo" que limita revisão e subagentes. Afrouxe quando a verba aumentar.
+- O `/chase-goal` usa o subagente `experimentador`, fixado em `model: swe`. Para trocar, edite `%APPDATA%\devin\agents\experimentador.md`.
+- `/session-stats` mostra o gasto por modelo.
 
-No experimento A, usei seis casos com dados sintéticos, incluindo mudanças corretas e mudanças com problemas conhecidos. O GPT-6.2 Astra encontrou 92,9% dos problemas com cada versão. O Gemini 4 Neon encontrou 100% com a skill daqui e 88,9% com a original. As versões usam idiomas diferentes e o número de execuções varia por grupo. [Resultados do experimento A](docs/data/expA_summary.csv) · [Gabarito](bench/expA/cases.json)
+## Opcional
 
-![Problemas plantados encontrados por Astra e Neon no benchmark histórico](docs/charts/revisores.svg)
+No Windows, o Devin passou a usar PowerShell por padrão. Para usar Git Bash (opção em beta), junte isto ao seu `%APPDATA%\devin\config.json`:
 
-### Fechamento de spec
+```json
+{ "shell": { "exec_shell": "bash" } }
+```
 
-No teste de squash local, o Gemini 4 Neon cumpriu os 12 critérios nas duas tentativas com `close-spec`. Sem a skill, ficou em 9/12 e 10/12. Os pontos que faltaram tinham a ver com o registro de teste, risco ou reversão. Quando os SHAs divergiam, o Gemini cumpriu os quatro critérios com e sem a skill. [Resultados do experimento B](docs/experimentos.md#fechamento-de-spec)
-
-![Critérios cumpridos com e sem a skill nos cenários de fechamento](docs/charts/fechamento.svg)
-
-### Limites dos testes
-
-Os experimentos A e B usaram dados sintéticos e CLIs substitutos. Ainda falta rodar esses casos com as versões atuais no Devin CLI. Nas checagens estáticas, o Tier 1 passou 9/9 sem juiz após a instalação do Gitleaks. Uma repetição ficou em 8/9 porque o SkillSpector não conseguiu obter o lock.
-
-[Guia do benchmark](bench/README.md) · [Relatório de experimentos](docs/experimentos.md) · [Dados versionados](docs/data/)
-
-## Créditos
-
-Adaptei o fluxo que o Felipe Aguirre apresentou no encontro da comunidade Claude no Nubank. A skill de revisão dele também está em `bench/upstream/`, para repetir a comparação. [felipeam86/pipe-skills](https://github.com/felipeam86/pipe-skills) · [Licença MIT original](bench/upstream/LICENSE)
-
-O método de avaliação se apoia na skill de criação da Anthropic e no avaliador da NVIDIA. [Anthropic skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) · [NVIDIA SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator)
+Adaptado de [agent-skills](https://github.com/addyosmani/agent-skills), de Addy Osmani, licença MIT.

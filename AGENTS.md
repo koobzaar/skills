@@ -1,67 +1,51 @@
-# harness
+# Regras globais
 
-Este repositório mantém skills e subagentes do **Devin CLI** para o fluxo de spec, implementação, revisão e fechamento de mudanças em pipelines de dados, adaptados de [felipeam86/pipe-skills](https://github.com/felipeam86/pipe-skills). As skills ficam em `skills/<nome>/SKILL.md`, os subagentes em `agents/<nome>.md` e o benchmark em `bench/`. Não é um plugin: quem usa copia `skills/` e `agents/` para `.devin/` do projeto ou para a pasta global do Devin.
+## Ambiente
+- Responda em português do Brasil.
+- Windows 11 com Git Bash. PowerShell e cmd não estão disponíveis. Use comandos POSIX e caminhos entre aspas.
+- Trabalho com scripts `.py`, pandas e SQL (Athena). Não crie notebooks.
+- O remoto é um git bare. Não presuma GitHub, PR ou CI. Não faça push sem eu pedir.
 
-Planejamento, edição e validação ficam na sessão principal. O agente `explorer` faz leituras extensas e delimitadas de código e dados; a skill `review` roda no subagente `reviewer`, que fixa um modelo de outro fornecedor e só lê. Não crie uma cadeia de subagentes para implementar os passos de um spec.
+## Dados
+- Os dados são reais e podem ser sigilosos. Não imprima linhas nem valores: use contagens, somas e tipos.
+- Dado real não entra em teste, commit, documentação ou mensagem.
+- Nunca sobrescreva a fonte. Grave em arquivo novo.
+- No Athena, selecione só as colunas necessárias e filtre a partição.
 
-## Como trabalhar
+## Escopo
+- Faça só o que foi pedido. Problema fora do escopo vira uma linha no fim da resposta.
+- Se a dúvida muda o resultado, pergunte antes, tudo em uma mensagem e com seu palpite. Se não muda, decida e diga a premissa.
+- Prefira a solução mais simples. Não crie camada, opção ou arquivo sem uso agora.
+- Não invente coluna, regra ou resultado. Confira no código ou no esquema.
+- Só diga que testou mostrando o comando e o resultado.
 
-- Leia a skill e os casos do benchmark que a exercitam antes de mudar seu comportamento. Preserve os nomes e o formato do Devin CLI: frontmatter de skill (`name`, `description`, `argument-hint`, `model`, `subagent`, `agent`, `allowed-tools`, `permissions`, `triggers`) e de subagente (`name`, `description`, `model`, `allowed-tools`, `max-nesting`), conforme [docs.devin.ai/cli](https://docs.devin.ai/cli/extensibility/skills/creating-skills). Campos só do Claude Code (`context: fork`, `disable-model-invocation`) não entram.
-- Faça a menor mudança que resolve o pedido. Não amplie uma regra por causa de um exemplo isolado nem acrescente instruções só para aumentar uma nota estática.
-- Nomes de skills, subagentes, chamadas (`/pipe:...`) e chaves de frontmatter em inglês; todo o texto das skills, perfis de agentes e documentação em português (pt-BR); tudo em Markdown comum. Regras duráveis ficam neste arquivo; diagnósticos, resultados e pendências ficam em `docs/`.
-- Consulte a documentação atual de ferramentas e bibliotecas pelo Context7 antes de integrar ou alterar seu uso. Confira os comandos no `--help` da versão instalada.
-- Use fixtures sintéticas e ambientes isolados nas avaliações. Não use dados reais de clientes nem permita que os testes alterem produção.
+## Resposta final
+Ao terminar uma tarefa, escreva um relatório conciso, direto e fácil de entender. Se a skill em uso tem formato próprio, siga o dela.
 
-## Como testar as skills
+- Comece pelo que foi implementado e o que isso resolve, em palavras simples.
+- Depois, como funciona agora: só os detalhes de implementação que eu preciso saber.
+- Métrica só quando ela importa para o resultado, como tempo, acerto ou total conferido. Não conte linhas de código, arquivos ou commits.
+- Feche com o que falta, falhou ou não foi testado, se houver.
 
-O método segue o ciclo da [skill-creator do Claude](https://github.com/anthropics/skills/tree/main/skills/skill-creator): preparar casos reais, executar, avaliar, revisar os artefatos e melhorar a skill. O [NVIDIA SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) fornece checagens estáticas e comparação comportamental com e sem skill. Uma nota estática não demonstra que a skill melhora o resultado.
+Sem introdução, narração dos passos, código colado, repetição ou sugestão que eu não pedi.
 
-### Casos e critérios
+Exemplo:
 
-- Ao criar uma skill ou mudar seu comportamento, prepare casos que exercitem a mudança e os comportamentos que precisam ser preservados. Inclua falhas relevantes e casos próximos que não devem ativar a skill quando alterar a descrição ou o escopo.
-- Defina antes da execução o resultado esperado e critérios observáveis: arquivos produzidos, comandos executados, valores corretos, achados e ações que não podem ocorrer. Não avalie apenas a presença de palavras na resposta.
-- Versione prompts, fixtures sintéticas, gabaritos, critérios e scripts em `bench/`, fora das pastas das skills, para que quem copia `skills/` não leve o benchmark. Para o Tier 3 do SkillEvaluator, use o contrato de `evals/evals.json` da versão utilizada.
-- Um caso deve ser reproduzível em outro checkout. Prepare os repositórios, branches e dados de teste por fixture ou script; não dependa de caminhos absolutos da máquina do autor.
-- O agente avaliado recebe o pedido e os insumos necessários, sem o gabarito, os graders ou conclusões de execuções anteriores. A cópia de trabalho de cada execução fica fora deste repositório, onde o agente não alcança `bench/`, e o grader confere o que aconteceu pelo trace e pelo estado final, não pelo relato do agente.
-- Separe os casos de desenvolvimento, usados para achar falhas e ajustar a skill, de um lote reservado (`cases_reserva.json`), de outro domínio, que só roda com a versão candidata congelada. Não ajuste a skill nem o gabarito pelo resultado do lote reservado na mesma iteração; reporte os dois lotes separados.
+> O relatório de vendas não conta mais cliente repetido. O cadastro tinha clientes em duplicidade, e cada repetição somava a venda de novo.
+>
+> Agora o `vendas.py` usa só o cadastro mais recente de cada cliente. Se aparecer duplicado depois disso, ele para e avisa.
+>
+> O total de março bate com o sistema de origem. Os meses anteriores ainda precisam ser reprocessados.
 
-### Verificações estáticas
+## Custo (orçamento curto: afrouxe esta seção quando a verba aumentar)
+- Busque com `grep` e leia só o trecho necessário. Não releia o que já está na conversa.
+- Saída longa vai para arquivo; mostre só o final ou o erro.
+- Use subagente só quando compensar: ler muitos arquivos com o de exploração, isolar um experimento ou quando uma skill pedir. Não use `subagent_general` sem eu pedir: ele herda o meu modelo, que é caro.
+- Se a mesma abordagem falhar duas vezes, mude de abordagem. Se não houver outra com bom motivo, pare e me mostre o que tentou.
+- Revisão, salvo `/review full`: uma passada, só no diff, até 5 achados que causem erro real. Sem estilo. Depois da correção, confira só o que mudou.
+- Se a tarefa mudou ou a conversa ficou longa, sugira uma sessão nova e escreva o resumo para eu colar nela.
 
-Execute na raiz do repositório, substituindo `review` pela skill alterada:
-
-```powershell
-skillevaluator --version
-skillevaluator quality-check ./skills/review
-skillevaluator harness-check ./skills/review
-skillevaluator tier1 ./skills/review --no-llm --output-dir ./reports/review
-skillevaluator tier3 validate ./skills/review
-```
-
-`quality-check` verifica qualidade textual; `harness-check`, compatibilidade de carregamento pelo agente; Tier 1 acrescenta validações e scanners. Instale os scanners exigidos pela versão utilizada. Falha, dependência ausente, etapa ignorada ou resultado `INCOMPLETE` deve ser reportado como tal, sem contar como aprovação.
-
-### Avaliação comportamental
-
-- Execute cada caso em ambientes limpos e equivalentes, com a skill candidata e sem ela. Preserve o mesmo modelo, agente, prompt, fixtures, ferramentas e limites entre os dois grupos. Garanta que o grupo sem skill não carregue a candidata por outro caminho.
-- Para comparar revisões, guarde a versão anterior e execute os mesmos casos com ambas. Registre a referência de cada versão; não compare resultados de cenários diferentes como se medissem a mesma mudança.
-- Use o Tier 3 com backend preparado, credenciais pelo ambiente e dataset revisado. Exemplo para Claude Code em Docker:
-
-```powershell
-skillevaluator doctor --env-mode docker
-skillevaluator tier3 evaluate ./skills/review --agents claude-code --env-mode docker --n-attempts 3 --no-stop-on-pass --results-dir ./reports/review/iteration-1
-```
-
-- A execução padrão compara com e sem skill. Não use `--skip-baseline` ao afirmar ganho. Fixe e registre o modelo e a configuração; as tentativas repetidas ajudam a distinguir melhoria de variação do modelo.
-- Verifique critérios determinísticos com código. Nos demais, use julgamento com evidências do trace e dos artefatos. Leia também os resultados qualitativos: uma média pode esconder uma falha crítica.
-- Toda tentativa entra na taxa de sucesso e no custo, inclusive timeout e falha do CLI. Reporte o custo por tentativa e por sucesso. Se a skill custar bem mais que o braço sem skill, compare também com o braço sem skill repetido no mesmo orçamento.
-- Antes de editar uma skill por causa de uma falha, compare o trace que falhou com um que passou e registre onde a falha nasceu: skill, ferramenta, fixture, grader ou limite do modelo. Só a primeira causa justifica mudar a skill.
-- Guarde relatórios, traces e saídas por iteração fora dos arquivos da skill. Registre versão do avaliador, referência da skill, casos, configuração, critérios aprovados/reprovados e tempo, tokens ou custo quando efetivamente medidos. Não invente métricas ausentes.
-- Corrija a skill a partir das falhas observadas e repita os casos afetados e os de regressão. Não afrouxe critérios para fazer uma revisão passar. Casos sem poder de distinguir comportamentos devem ser revistos de forma explícita.
-- Antes de declarar a mudança validada, confira os artefatos, os critérios críticos e as regressões. Declare o alcance da evidência e tudo que não foi executado; não atribua ganho à skill sem comparação que o sustente.
-
-## Referências
-
-- [Dataset e fixtures do SkillEvaluator](https://docs.nvidia.com/skills/skillevaluator/eval-datasets)
-- [Avaliação comportamental](https://docs.nvidia.com/skills/skillevaluator/tier3-live-evaluation)
-- [Referência da CLI](https://docs.nvidia.com/skills/skillevaluator/cli-reference)
-- [Decisões e motivos](docs/decisoes.md)
-- [Experimentos e resultados](docs/experimentos.md)
+## Fluxo
+- Pedido vago ou projeto novo: `clarify`, depois `spec`, `implement` e `review`.
+- Resultado claro mas caminho incerto: `chase-goal` no lugar do `spec`. Não finja certeza sobre a solução.
+- Antes de entregar um número ou arquivo: `check-numbers`.
