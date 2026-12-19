@@ -59,7 +59,7 @@ O Devin também pode usar sozinho, menos a `/prep-repo`.
 | Agente | Para que serve | Modelo | Por quê |
 | --- | --- | --- | --- |
 | `explorer` | leitura longa de código ou dados, sem alterar nada | `gemini-4-neon-medium` | inventa pouco e lê bem contexto longo |
-| `experimentador` | um experimento do `/chase-goal` | `gemini-4-carbon-high` | programa bem e inventa pouco; é mais lento e mais caro |
+| `experimentador` | um experimento do `/chase-goal` | `gpt-6-3-astra-medium` | programa bem, rápido, por cerca de US$ 1 por tarefa |
 | `reviewer` | revisão em outro modelo, só quando você pedir | `gemini-4-neon-xhigh` | outro fornecedor, com poucos alarmes falsos |
 
 Escolhidos com dados do [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) de 19/12/2026. Na sessão principal, o GPT-6.3 Astra em `high` fica perto do `max` em código por cerca de um terço do custo.
