@@ -56,13 +56,15 @@ O Devin também pode usar sozinho, menos a `/prep-repo`.
 
 ## Agentes
 
-| Agente | Para que serve | Modelo |
-| --- | --- | --- |
-| `explorer` | leitura longa de código ou dados, sem alterar nada | `sonnet` |
-| `experimentador` | um experimento do `/chase-goal` | `swe` |
-| `reviewer` | revisão em outro modelo, só quando você pedir | `gpt-6-2-astra` |
+| Agente | Para que serve | Modelo | Por quê |
+| --- | --- | --- | --- |
+| `explorer` | leitura longa de código ou dados, sem alterar nada | `gemini-4-neon-medium` | inventa pouco e lê bem contexto longo |
+| `experimentador` | um experimento do `/chase-goal` | `gpt-6-2-sol-xhigh` | programa bem por menos de US$ 1 por tarefa |
+| `reviewer` | revisão em outro modelo, só quando você pedir | `gemini-4-neon-xhigh` | outro fornecedor, com poucos alarmes falsos |
 
-O `reviewer` rende mais com um modelo de fornecedor diferente do que escreveu o código. Para trocar o modelo de qualquer um, edite o campo `model:` em `%APPDATA%\devin\agents\`.
+Escolhidos com dados do [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) de 19/12/2026. Na sessão principal, o GPT-6.3 Astra em `high` fica perto do `max` em código por cerca de um terço do custo.
+
+Confira os nomes com `devin models list`. Para trocar, edite `model:` em `%APPDATA%\devin\agents\`.
 
 ## Gasto
 

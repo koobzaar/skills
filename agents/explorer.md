@@ -1,7 +1,7 @@
 ---
 name: explorer
 description: Lê e busca código, tabelas e arquivos de dados sem alterar nada, retornando um resumo compacto e verificável. Use para leituras longas com pergunta delimitada antes de especificar, implementar ou revisar.
-model: sonnet
+model: gemini-4-neon-medium
 allowed-tools:
   - read
   - grep

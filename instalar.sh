@@ -64,4 +64,15 @@ if python -c "import pandas, pyarrow" 2>/dev/null; then
 else
   echo "ATENÇÃO: 'python' não encontrou pandas e pyarrow. Os scripts de dados precisam dos dois."
 fi
+# Modelo que não existe na sua conta pode cair em outro sem aviso.
+if command -v devin >/dev/null 2>&1 && modelos="$(timeout 60 devin models list --format json </dev/null 2>/dev/null)" && [ -n "$modelos" ]; then
+  for arquivo in "$origem"/agents/*.md; do
+    modelo="$(sed -n 's/^model: *//p' "$arquivo" | head -n 1)"
+    if ! grep -qF "\"$modelo\"" <<<"$modelos"; then
+      echo "ATENÇÃO: não achei o modelo '$modelo' na sua lista. Troque em $destino/agents/$(basename "$arquivo")."
+    fi
+  done
+else
+  echo "Não consegui listar os modelos. Confira com 'devin models list' se os de $destino/agents existem."
+fi
 echo "Pronto. Abra uma nova sessão do Devin e digite / para ver as skills."
