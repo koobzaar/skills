@@ -14,7 +14,7 @@
 
 ## Escopo
 - Faça só o que foi pedido. Problema fora do escopo vira uma linha no fim da resposta.
-- Se a dúvida muda o resultado, pergunte antes, tudo em uma mensagem e com seu palpite. Se não muda, decida e diga a premissa.
+- Se a dúvida muda o resultado, pergunte antes, com seu palpite. Se não muda, decida e diga a premissa.
 - Prefira a solução mais simples. Não crie camada, opção ou arquivo sem uso agora.
 - Não invente coluna, regra ou resultado. Confira no código ou no esquema.
 - Só diga que testou mostrando o comando e o resultado.
@@ -42,7 +42,7 @@ Exemplo:
 - Saída longa vai para arquivo; mostre só o final ou o erro.
 - Use subagente só quando compensar: leitura longa de código ou dados com o `explorer`, isolar um experimento ou quando uma skill pedir. Não use `subagent_general` sem eu pedir: ele herda o meu modelo, que é caro. O `reviewer`, só quando eu pedir.
 - Se a mesma abordagem falhar duas vezes, mude de abordagem. Se não houver outra com bom motivo, pare e me mostre o que tentou.
-- Revisão, salvo `/review full`: uma passada, só no diff, até 5 achados que causem erro real. Sem estilo. Depois da correção, confira só o que mudou.
+- Revisão: uma passada. Separe bloqueante de mudança leve, sem inventar achado. Depois da correção, confira só o que mudou. Mudança leve não abre outra rodada.
 - Se a tarefa mudou ou a conversa ficou longa, sugira uma sessão nova e escreva o resumo para eu colar nela.
 
 ## Fluxo

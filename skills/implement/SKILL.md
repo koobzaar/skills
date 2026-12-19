@@ -1,42 +1,50 @@
 ---
 name: implement
-description: Implementa um spec aprovado passo a passo, conferindo e fazendo commit de cada um. Use quando pedirem para implementar um spec ou continuar um que ficou pela metade.
-argument-hint: "[specs/arquivo.md] [número do passo, se quiser só um]"
+description: Implementa as tarefas de um spec aprovado, com teste, conferência e commit em cada uma. Use quando pedirem para implementar um spec ou continuar um que ficou pela metade. Com auto, faz o plano inteiro.
+argument-hint: "[specs/arquivo.md] [auto]"
 ---
 
 # Implementar
 
+Siga também `small-steps` e `data-tests`.
+
+- **`/implement`**: faz a próxima tarefa aberta e para.
+- **`/implement auto`**: faz todas as tarefas em sequência. Tira a espera entre elas, não a verificação.
+
 ## Antes
 
-1. Leia o spec. Se não estiver `aprovado`, pare e peça a aprovação. Para mudança pequena sem spec, o pedido do usuário basta.
-2. Rode `git status --short`. Se houver mudança que não é deste trabalho, pergunte antes de mexer.
-3. Crie uma branch, se ainda estiver na principal. Trabalhe no primeiro passo sem marca.
+1. Exija um spec com plano `aprovado` em `specs/`. Se não houver, pare e indique `/spec`. Não invente requisito. Mudança pequena e clara pode seguir só com o pedido.
+2. Rode `git status --porcelain`. Havendo mudança que não é deste trabalho, pare e pergunte.
+3. Se estiver na branch principal, crie uma branch.
+4. No modo `auto`, mostre o plano e espere um "sim" claro. "Parece bom" não vale.
 
-## Para cada passo
+## Cada tarefa
 
-1. Leia só os arquivos do passo.
-2. Se ele cria ou muda uma regra, escreva antes um teste pequeno que falhe (veja `data-tests`).
-3. Escreva o mínimo que atende ao passo, no padrão do projeto.
-4. Rode a conferência do passo, com amostra quando o dado for grande. Saída longa vai para arquivo.
-5. Passou: marque `[x]` no spec e faça um commit só desse passo. Aprovar o spec autoriza esses commits, mas não push nem merge.
+1. Leia o aceite e só o contexto necessário.
+2. Escreva um teste que falha para o comportamento esperado.
+3. Escreva o mínimo de código para ele passar.
+4. Rode a suíte para ver se algo quebrou.
+5. Rode a conferência da tarefa. Saída longa vai para arquivo.
+6. Faça o commit só do que a tarefa tocou, nunca `git add -A` às cegas, e marque `[x]` no plano.
 
-Siga para o próximo sem pedir confirmação, a menos que o usuário tenha pedido um passo só.
+Aprovar o plano autoriza esses commits. Push e merge, não.
 
 ## Pare e pergunte
 
-- O spec está errado, ou surgiu um caso de borda sem decisão. Não invente a regra.
-- O passo exige apagar dado, sobrescrever fonte, instalar dependência ou sair do escopo.
-- A mesma conferência falhou depois de duas abordagens diferentes. Mostre o que tentou.
+- O teste não passa e a correção não é óbvia: siga `debug-case`.
+- O spec é ambíguo ou falta uma decisão.
+- A tarefa é arriscada ou não se desfaz com `git revert`: apagar dado, sobrescrever fonte, mexer em credencial.
 
-Nunca enfraqueça teste ou conferência para passar.
+Resolvido o bloqueio, `/implement auto` continua da próxima tarefa aberta.
 
 ## No fim
 
-Rode os testes e cada item de "Pronto quando". Se tudo passou, mude a situação do spec para `implementado`. Responda com um relatório conciso, sem narrar os passos:
+Com todas as tarefas feitas, rode a suíte completa e cada item de "Pronto quando". Se tudo passou, mude a situação do spec para `implementado`. Responda com um relatório conciso, sem narrar os passos:
 
 - o que foi implementado e o que resolve, em palavras simples;
 - como funciona agora, só com os detalhes que o usuário precisa saber;
 - métrica, só se importar para o resultado;
-- o que ficou diferente do spec, falta ou não foi testado, se houver.
+- o que ficou diferente do spec, falta ou não foi testado, se houver;
+- o que você notou e não mexeu, se houver.
 
-Termine indicando `/review` em sessão nova, e `/check-numbers` se houver arquivo ou número para entregar.
+Depois da última tarefa, indique `/review` em sessão nova e `/check-numbers` se houver arquivo ou número para entregar.

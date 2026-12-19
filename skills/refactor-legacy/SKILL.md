@@ -47,7 +47,7 @@ Ordem que costuma funcionar:
 
 A cada passo, rode a comparação. `IGUAIS`: commit. `DIFERENTES`: desfaça ou explique antes de continuar. Não acumule passos sem comparar.
 
-Escreva o mínimo. Sem classe, configuração ou camada que só tem um uso. Um script de 200 linhas claro é melhor que seis módulos.
+Escreva o mínimo e siga os princípios da `simplify-code`. Sem classe, configuração ou camada que só tem um uso.
 
 ## 5. Proteja
 

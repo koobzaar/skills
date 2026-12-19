@@ -1,56 +1,74 @@
 ---
 name: migrate-retire
-description: Troca ou desliga tabela, arquivo, script ou pipeline antigo sem quebrar quem usa. Use em migração de fonte, mudança de esquema ou remoção de algo legado.
+description: Conduz a troca ou o desligamento de tabela, arquivo, script ou pipeline antigo sem quebrar quem usa. Use ao migrar fonte, renomear ou remover coluna, juntar duplicados ou decidir se algo legado fica ou sai.
 argument-hint: "[o que sai] [o que entra]"
 ---
 
 # Migrar e aposentar
 
-Quase sempre alguém usa a saída antiga sem avisar. A ordem segura é: criar o novo, provar que é equivalente, mover quem usa e só então remover.
+Código é custo, não patrimônio: o valor está no que ele entrega. Mas, com usuários suficientes, alguém depende até do bug. Por isso não basta avisar; é preciso mover quem usa.
 
-## 1. Descubra quem usa
+## 1. Decida se vale
 
-Procure o nome da tabela, do arquivo e das colunas nos repositórios que você tem. Isso não encontra planilha, painel nem script na máquina de um colega. Entregue ao usuário a lista do que achou e uma mensagem curta para ele perguntar ao time quem mais usa.
+1. O antigo ainda faz algo que só ele faz? Se sim, mantenha.
+2. Quem usa? Conte.
+3. Existe substituto? Se precisa e não existe, crie primeiro.
+4. Quanto custa mover cada um, e quanto custa manter os dois?
 
-Se ninguém usa e não há substituto a criar, vá para o passo 5.
+Procure o nome da tabela, do arquivo e das colunas nos repositórios. Isso não encontra planilha, painel nem script de colega. Escreva uma mensagem curta para o usuário perguntar ao time.
 
-## 2. Compare antes de trocar
+Migração opcional é o padrão. Prazo obrigatório, só com risco real, e com ajuda para quem precisa mudar.
 
-Gere o antigo e o novo para o mesmo período:
+## 2. Prove o substituto
+
+Ele cobre todos os usos importantes e já rodou de verdade, não só em teoria. Compare vários períodos, com virada de mês ou ano:
 
 ```bash
 python "$APPDATA/devin/scripts-dados/comparar_saidas.py" ANTIGA NOVA --chave CHAVE
 ```
 
-Classifique cada diferença como **esperada** (com motivo), **bug do novo** ou **bug do antigo**. Bug do antigo é decisão do usuário: corrigir muda o número que as pessoas já conhecem.
+Classifique cada diferença: esperada, bug do novo ou bug do antigo. Bug do antigo é decisão do usuário, porque corrigir muda um número que as pessoas conhecem.
 
-Escolha mais de um período, incluindo um com problema conhecido e uma virada de mês ou ano.
+## 3. Avise
 
-## 3. Mude o esquema em etapas
+O que sai, o que entra, por quê, até quando e como mudar, com exemplo. Se a infraestrutura é sua, mover os usuários também é.
 
-Para renomear, mudar tipo ou remover coluna:
+## 4. Mova um por vez
 
-1. Acrescente a coluna nova e mantenha a antiga preenchida.
-2. Mova quem usa.
-3. Remova a antiga.
+Para cada um: ache os pontos de uso, troque, confira a saída, tire a referência antiga. Rode os dois lado a lado enquanto durar. Se ajudar, mantenha a saída no formato antigo gerada a partir do novo até todos mudarem.
 
-Nunca faça as três no mesmo passo. Em parquet, gere arquivo ou pasta nova; não sobrescreva o histórico. No Athena, confira se tipo e partição da tabela batem com os arquivos novos.
+### Mudança de coluna: expandir, migrar, contrair
 
-## 4. Mova um consumidor por vez
+Nunca renomeie no lugar:
 
-Depois de cada um, confira a saída dele. Deixe escrito como voltar atrás: qual arquivo, tabela ou commit restaurar. Se não der para voltar, pare e peça o ok.
+1. **Expandir:** acrescente a coluna nova e mantenha a antiga.
+2. **Migrar:** preencha as duas, complete o histórico em partes e mova a leitura.
+3. **Contrair:** depois, em uma etapa só para isso, remova a antiga.
+
+Em parquet, grave em pasta nova, sem sobrescrever o histórico. No Athena, confira tipo e partição. Cada etapa precisa de um caminho de volta **testado**.
 
 ## 5. Remova
 
-Só com todos estes pontos resolvidos, e depois do ok explícito do usuário:
+Só com o ok explícito do usuário, e com tudo isto resolvido:
 
-- [ ] Nenhum uso encontrado no código e nenhum apontado pelo time.
-- [ ] Se há substituto, ele rodou por um ciclo completo sem diferença inexplicada.
-- [ ] Cópia do dado antigo guardada, ou decisão registrada de descartar.
-- [ ] Código, documentação e parâmetros do antigo listados para sair juntos.
+- [ ] Nenhum uso no código, e nenhum apontado pelo time.
+- [ ] O substituto, se houver, rodou um ciclo completo sem diferença inexplicada.
+- [ ] Cópia do dado guardada, ou descarte combinado.
 
-Remova o código em um commit só dele, para o `git revert` funcionar. Apagar dado é uma ação separada, com a própria confirmação.
+Tire junto código, testes, documentação e configuração, em um commit só disso. Apagar dado é outra ação, com outra confirmação.
+
+**Código zumbi**, que ninguém mantém e todos usam, não pode ficar no limbo: ou ganha dono, ou ganha plano de saída.
 
 ## Entrega
 
-O que mudou, quem foi movido, diferenças aceitas com o motivo, como voltar atrás e o que ainda falta remover.
+O que mudou, quem foi movido, diferenças aceitas, como voltar atrás e o que falta remover.
+
+## Desculpas comuns
+
+| Desculpa | Realidade |
+| --- | --- |
+| "Ainda funciona, por que tirar?" | Sem manutenção, o custo cresce em silêncio. |
+| "Alguém pode precisar" | Está no Git. Guardar por via das dúvidas custa mais. |
+| "Eles migram sozinhos" | Não migram. Ajude ou faça. |
+| "É só renomear a coluna" | Quem ainda lê o nome antigo quebra. Expanda e contraia. |
+| "Se precisar, a gente vê como voltar" | Sem volta testada, não há volta. |

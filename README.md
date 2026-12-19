@@ -28,9 +28,9 @@ O Devin também pode usar sozinho, menos a `/prep-repo`.
 | --- | --- |
 | Pedido vago ou projeto novo | `/clarify` |
 | Sei o resultado, mas não o caminho | `/chase-goal` |
-| Escrever o spec, já com o plano | `/spec` |
-| Implementar o spec aprovado | `/implement` |
-| Revisar o código (`/review full` é a completa) | `/review` |
+| Escrever o spec e o plano, com aprovação de cada um | `/spec` |
+| Implementar a próxima tarefa (`/implement auto` faz todas) | `/implement` |
+| Revisar o código: pronto, pronto com melhorias ou não pronto | `/review` |
 | Código legado ou notebook que vira script | `/refactor-legacy` |
 | Mandaram um caso que quebrou | `/debug-case` |
 | Criar ou completar testes | `/data-tests` |
@@ -59,7 +59,7 @@ O Devin também pode usar sozinho, menos a `/prep-repo`.
 | Agente | Para que serve | Modelo | Por quê |
 | --- | --- | --- | --- |
 | `explorer` | leitura longa de código ou dados, sem alterar nada | `gemini-4-neon-medium` | inventa pouco e lê bem contexto longo |
-| `experimentador` | um experimento do `/chase-goal` | `gpt-6-2-sol-xhigh` | programa bem por menos de US$ 1 por tarefa |
+| `experimentador` | um experimento do `/chase-goal` | `gemini-4-carbon-high` | programa bem e inventa pouco; é mais lento e mais caro |
 | `reviewer` | revisão em outro modelo, só quando você pedir | `gemini-4-neon-xhigh` | outro fornecedor, com poucos alarmes falsos |
 
 Escolhidos com dados do [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) de 19/12/2026. Na sessão principal, o GPT-6.3 Astra em `high` fica perto do `max` em código por cerca de um terço do custo.
@@ -79,4 +79,24 @@ No Windows, o Devin passou a usar PowerShell por padrão. Para usar Git Bash (op
 { "shell": { "exec_shell": "bash" } }
 ```
 
-Adaptado de [agent-skills](https://github.com/addyosmani/agent-skills), de Addy Osmani, licença MIT.
+## Origem
+
+Adaptado de [agent-skills](https://github.com/addyosmani/agent-skills), de Addy Osmani, licença MIT. Os exemplos de web viraram exemplos de dados.
+
+| Aqui | Original |
+| --- | --- |
+| `clarify` | interview-me |
+| `spec` | spec-driven-development, planning-and-task-breakdown |
+| `implement`, `small-steps` | incremental-implementation, comando `/build` |
+| `review` | code-review-and-quality |
+| `data-tests` | test-driven-development |
+| `debug-case` | debugging-and-error-recovery |
+| `simplify-code` | code-simplification |
+| `migrate-retire` | deprecation-and-migration |
+| `prep-repo` | documentation-and-adrs, shipping-and-launch |
+| `check-docs` | source-driven-development |
+| `clean-commits` | git-workflow-and-versioning |
+| `safe-data` | security-and-hardening |
+| `speed-up` | performance-optimization |
+| `pipeline-logs` | observability-and-instrumentation |
+| `chase-goal`, `check-numbers`, `refactor-legacy` | próprias, sem original |
